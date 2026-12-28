@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BOHO BAR • Cocktail & Drink Menu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Vintage Poster & Modern Editorial Pair -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- QRCode.js for crisp dynamic QR generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#F6F1E7',
+            parchmentDark: '#EAE1D0',
+            charcoal: '#1E2421',
+            bohoTeal: '#2B4C4E',
+            bohoTerracotta: '#C85A32',
+            bohoSage: '#5E7354',
+            bohoOchre: '#D49A42',
+            bohoBurgundy: '#7A2E35',
+          },
+          fontFamily: {
+            display: ['"Bebas Neue"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F6F1E7;
+      color: #1E2421;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-image: radial-gradient(rgba(30, 36, 33, 0.04) 1px, transparent 0);
+      background-size: 20px 20px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Hide scrollbar on horizontal tabs */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Vintage Poster Card Styling */
+    .poster-card {
+      background-color: #FBF8F1;
+      border: 1.5px solid rgba(30, 36, 33, 0.16);
+      box-shadow: 0 4px 12px rgba(30, 36, 33, 0.06);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+    .poster-card:active {
+      transform: scale(0.97);
+    }
+    @media (hover: hover) {
+      .poster-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 22px rgba(30, 36, 33, 0.12);
+      }
+    }
+
+    /* Dotted Menu Leader */
+    .menu-leader {
+      border-bottom: 1.5px dotted rgba(30, 36, 33, 0.3);
+      flex: 1;
+      margin: 0 8px 5px 8px;
+    }
+
+    /* Modal Backdrop & Sheet Transition */
+    .modal-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .modal-sheet {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #qrPrintArea, #qrPrintArea * {
+        visibility: visible;
+      }
+      #qrPrintArea {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-bohoTerracotta selection:text-white">
+
+  <!-- Top Branding Header -->
+  <header class="relative pt-5 pb-3 px-4 border-b border-charcoal/15 bg-parchment/95">
+    <!-- Decorative Botanical Corner SVGs -->
+    <svg class="w-16 h-16 text-bohoSage/25 absolute top-0 left-0 pointer-events-none" viewBox="0 0 100 100" fill="currentColor">
+      <path d="M0,0 C40,5 70,35 75,75 C45,65 15,35 0,0 Z"/>
+      <path d="M0,25 C30,30 50,55 55,85 C30,75 10,50 0,25 Z" opacity="0.6"/>
+    </svg>
+    <svg class="w-16 h-16 text-bohoTerracotta/20 absolute top-0 right-0 pointer-events-none transform scale-x-[-1]" viewBox="0 0 100 100" fill="currentColor">
+      <path d="M0,0 C40,5 70,35 75,75 C45,65 15,35 0,0 Z"/>
+      <path d="M0,25 C30,30 50,55 55,85 C30,75 10,50 0,25 Z" opacity="0.6"/>
+    </svg>
+
+    <div class="max-w-3xl mx-auto flex items-center justify-between relative z-10">
+      <!-- QR Code Button -->
+      <button onclick="openQrModal()" aria-label="QR Kodu Göster"
+        class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-charcoal text-parchment text-xs font-semibold tracking-wide shadow-sm hover:bg-bohoTeal active:scale-95 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h7v7H3V3zm11 0h7v7h-7V3zM3 14h7v7H3v-7zm11 3h3v4h-3v-4zm4-3h3v3h-3v-3zm0 5h3v2h-3v-2z"/>
+        </svg>
+        <span>QR</span>
+      </button>
+
+      <!-- Center Logo -->
+      <div class="text-center">
+        <h1 class="font-display text-4xl sm:text-5xl tracking-[0.12em] text-charcoal leading-none">BOHO BAR</h1>
+        <div class="flex items-center justify-center gap-2 mt-1">
+          <span class="h-[1px] w-6 bg-charcoal/40"></span>
+          <p class="font-serif italic text-xs sm:text-sm text-charcoal/80">Crafted with Passion • Served in Oldtown</p>
+          <span class="h-[1px] w-6 bg-charcoal/40"></span>
+        </div>
+      </div>
+
+      <!-- Language Toggle TR / EN -->
+      <div class="flex items-center bg-parchmentDark p-1 rounded-xl border border-charcoal/15">
+        <button id="btnLangTR" onclick="setLanguage('tr')"
+          class="px-2.5 py-1 rounded-lg text-xs font-bold transition bg-bohoTerracotta text-white shadow-sm">TR</button>
+        <button id="btnLangEN" onclick="setLanguage('en')"
+          class="px-2.5 py-1 rounded-lg text-xs font-bold transition text-charcoal/70 hover:text-charcoal">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Navigation: Search & Category Tabs -->
+  <nav class="sticky top-0 z-30 bg-parchment/95 backdrop-blur-md border-b border-charcoal/15 shadow-sm">
+    <div class="max-w-3xl mx-auto px-3 pt-2.5 pb-2 space-y-2.5">
+      <!-- Search Bar -->
+      <div class="relative flex items-center">
+        <svg class="w-4 h-4 text-charcoal/50 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
+        </svg>
+        <input id="searchInput" type="text" oninput="handleSearch(this.value)"
+          placeholder="Kokteyl, içecek veya içerik ara... (Örn: Gin, Passion, Efes)"
+          class="w-full pl-9 pr-9 py-2 rounded-xl bg-white/80 border border-charcoal/15 text-sm text-charcoal placeholder:text-charcoal/45 focus:outline-none focus:border-bohoTeal focus:bg-white transition" />
+        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 text-charcoal/50 hover:text-charcoal p-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Scrollable Category Pills -->
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-3.5 py-5 space-y-8">
+    <!-- Helper Banner for Cocktails -->
+    <div id="cocktailHintBanner" class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl bg-bohoTeal/10 border border-bohoTeal/20 text-xs sm:text-sm text-bohoTeal">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-bohoTeal text-parchment font-bold text-xs">i</span>
+        <span id="hintText" class="font-medium">İçeriklerini ve tat notlarını görmek için kokteyl kartlarına dokunun.</span>
+      </div>
+      <span class="font-display tracking-wider text-sm shrink-0">25 COCKTAILS</span>
+    </div>
+
+    <!-- Dynamic Menu Sections -->
+    <div id="menuContainer" class="space-y-9"></div>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden text-center py-14 px-4">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-parchmentDark text-charcoal/60 mb-3">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
+        </svg>
+      </div>
+      <p id="emptyStateTitle" class="font-serif text-xl font-bold text-charcoal">Sonuç bulunamadı</p>
+      <p id="emptyStateSub" class="text-sm text-charcoal/65 mt-1">Farklı bir içecek adı veya içerik aramayı deneyin.</p>
+      <button onclick="clearSearch()" class="mt-4 px-4 py-2 rounded-xl bg-bohoTerracotta text-white text-xs font-semibold">
+        Tüm Menüyü Göster
+      </button>
+    </div>
+  </main>
+
+  <!-- Vintage Footer -->
+  <footer class="mt-10 py-6 px-4 border-t border-charcoal/15 bg-parchmentDark/60 text-center">
+    <div class="max-w-3xl mx-auto">
+      <div class="flex items-center justify-center gap-3 text-charcoal/80">
+        <span class="h-[1px] w-10 bg-charcoal/30"></span>
+        <p class="font-display text-lg tracking-[0.22em]">SIP • SAVOR • STAY BOHO</p>
+        <span class="h-[1px] w-10 bg-charcoal/30"></span>
+      </div>
+      <p id="footerNote" class="text-xs text-charcoal/60 mt-1.5">Fiyatlarımıza KDV dahildir • Oldtown / Kaleiçi</p>
+    </div>
+  </footer>
+
+  <!-- COCKTAIL DETAIL BOTTOM-SHEET / MODAL -->
+  <div id="cocktailModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center">
+    <!-- Backdrop -->
+    <div id="cocktailModalBackdrop" onclick="closeCocktailModal()" class="modal-backdrop fixed inset-0 bg-charcoal/65 backdrop-blur-xs opacity-0"></div>
+
+    <!-- Modal Card -->
+    <div id="cocktailModalSheet" class="modal-sheet relative z-10 w-full sm:max-w-md bg-parchment rounded-t-3xl sm:rounded-3xl border-2 border-charcoal/20 shadow-2xl overflow-hidden transform translate-y-full sm:translate-y-8 sm:scale-95 max-h-[92vh] flex flex-col">
+      <!-- Top Poster Color Header with Illustration -->
+      <div id="modalHeaderBg" class="relative pt-5 pb-6 px-5 flex flex-col items-center justify-center transition-colors duration-300">
+        <!-- Mobile Drag Handle -->
+        <div class="w-10 h-1 rounded-full bg-white/40 mb-3 sm:hidden"></div>
+
+        <!-- Close Button -->
+        <button onclick="closeCocktailModal()" aria-label="Kapat"
+          class="absolute top-4 right-4 w-9 h-9 rounded-full bg-charcoal/25 hover:bg-charcoal/40 text-white flex items-center justify-center backdrop-blur-xs transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+
+        <!-- Cocktail Number Pill -->
+        <span id="modalNumber" class="px-2.5 py-0.5 rounded-full bg-black/25 text-white/95 font-display tracking-widest text-xs mb-2">
+          NO. 01
+        </span>
+
+        <!-- Large Custom SVG Glass Illustration -->
+        <div id="modalIllustration" class="w-32 h-36 flex items-center justify-center drop-shadow-md my-1"></div>
+
+        <!-- Signature Badge -->
+        <div id="modalSignatureBadge" class="hidden mt-1 px-3 py-0.5 rounded-full bg-bohoOchre text-charcoal font-bold text-[11px] tracking-wider uppercase shadow-xs">
+          ★ SIGNATURE COCKTAIL
+        </div>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-4 bg-parchment">
+        <!-- Title & Price Row -->
+        <div class="flex items-start justify-between gap-3 border-b border-charcoal/15 pb-3.5">
+          <div>
+            <h2 id="modalTitle" class="font-display text-3xl sm:text-4xl tracking-wide text-charcoal leading-none">SEX ON THE BEACH</h2>
+            <p id="modalSubtitle" class="font-serif italic text-sm text-charcoal/70 mt-1">Classic Fruity & Refreshing</p>
+          </div>
+          <div class="shrink-0 px-3.5 py-1.5 rounded-xl bg-charcoal text-parchment font-display text-2xl tracking-wider shadow-xs">
+            <span id="modalPrice">450 TL</span>
+          </div>
+        </div>
+
+        <!-- Flavor Tags -->
+        <div id="modalTags" class="flex flex-wrap gap-1.5"></div>
+
+        <!-- Bilingual Ingredients Box -->
+        <div class="rounded-2xl bg-white/80 border border-charcoal/15 p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 id="modalIngHeading" class="font-display text-lg tracking-wider text-bohoTeal uppercase">
+              İÇİNDEKİLER / INGREDIENTS
+            </h3>
+            <span class="text-[11px] font-semibold text-charcoal/50 uppercase">TR • EN</span>
+          </div>
+          <ul id="modalIngredientsList" class="space-y-2">
+            <!-- Populated dynamically -->
+          </ul>
+        </div>
+
+        <!-- Tasting Description -->
+        <p id="modalDescription" class="text-xs sm:text-sm leading-relaxed text-charcoal/80 bg-parchmentDark/60 p-3.5 rounded-xl border border-charcoal/10"></p>
+      </div>
+
+      <!-- Bottom Navigation Footer (Prev / Next Cocktail) -->
+      <div class="px-5 py-3.5 bg-parchmentDark border-t border-charcoal/15 flex items-center justify-between gap-3">
+        <button onclick="navigateCocktail(-1)"
+          class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white border border-charcoal/15 text-charcoal font-semibold text-xs hover:bg-charcoal hover:text-parchment active:scale-95 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+          </svg>
+          <span id="btnPrevLabel">Önceki Kokteyl</span>
+        </button>
+        <button onclick="navigateCocktail(1)"
+          class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-bohoTerracotta text-white font-semibold text-xs hover:opacity-95 active:scale-95 transition shadow-xs">
+          <span id="btnNextLabel">Sonraki Kokteyl</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR CODE GENERATOR MODAL -->
+  <div id="qrModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeQrModal()" class="fixed inset-0 bg-charcoal/70 backdrop-blur-xs"></div>
+    <div class="relative z-10 w-full max-w-sm bg-parchment rounded-3xl border-2 border-charcoal/20 p-6 text-center shadow-2xl space-y-4">
+      <button onclick="closeQrModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-charcoal/10 hover:bg-charcoal/20 flex items-center justify-center text-charcoal">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div id="qrPrintArea" class="bg-white p-5 rounded-2xl border border-charcoal/15 inline-flex flex-col items-center shadow-xs">
+        <p class="font-display text-2xl tracking-[0.15em] text-charcoal">BOHO BAR</p>
+        <p class="font-serif italic text-xs text-charcoal/70 mb-3">Scan for Cocktail & Drink Menu</p>
+        <div id="qrcodeCanvas" class="p-2 bg-white rounded-xl"></div>
+        <p class="font-display text-xs tracking-[0.2em] text-bohoTerracotta mt-3">SIP • SAVOR • STAY BOHO</p>
+      </div>
+
+      <p id="qrHelpText" class="text-xs text-charcoal/75 px-2">
+        Bu QR kodu masalarınıza yerleştirebilir veya görsel olarak indirip müşterilerinizle paylaşabilirsiniz.
+      </p>
+
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button onclick="downloadQrImage()"
+          class="py-2.5 px-3 rounded-xl bg-bohoTeal text-white font-semibold text-xs flex items-center justify-center gap-1.5 hover:opacity-95 active:scale-95 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
+          </svg>
+          <span id="btnDownloadQr">QR İndir (PNG)</span>
+        </button>
+        <button onclick="copyMenuLink()"
+          class="py-2.5 px-3 rounded-xl bg-charcoal text-parchment font-semibold text-xs flex items-center justify-center gap-1.5 hover:opacity-95 active:scale-95 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+          </svg>
+          <span id="btnCopyLink">Linki Kopyala</span>
+        </button>
+      </div>
+      <div id="copyFeedback" class="hidden text-xs font-semibold text-bohoSage">✓ Menü bağlantısı panoya kopyalandı!</div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. COMPLETE MENU DATASET (UPDATED PRICES)
+    // ==========================================
+    const COCKTAILS = [
+      {
+        id: 1,
+        name: "SEX ON THE BEACH",
+        price: "450 TL",
+        signature: false,
+        bg: "#C85A32",
+        glass: "highball",
+        liquidColor: "#E85D2A",
+        gradientTop: "#F59E0B",
+        garnish: "orange_cherry",
+        ingredients: [
+          { tr: "Votka", en: "Vodka" },
+          { tr: "Portakal Suyu", en: "Orange Juice" },
+          { tr: "Nar Şurubu", en: "Grenadine Syrup" }
+        ],
+        tags: [
+          { tr: "Meyvemsi", en: "Fruity" },
+          { tr: "Tatlı", en: "Sweet" },
+          { tr: "Ferah", en: "Refreshing" }
+        ],
+        desc: {
+          tr: "Taze portakal suyu ve nar şurubunun votka ile buluştuğu, tropikal ve meyvemsi bir klasik.",
+          en: "A tropical and fruity classic blending vodka with fresh orange juice and sweet grenadine syrup."
+        }
+      },
+      {
+        id: 2,
+        name: "TEQUILA SUNRISE",
+        price: "450 TL",
+        signature: false,
+        bg: "#D49A42",
+        glass: "highball",
+        liquidColor: "#DC2626",
+        gradientTop: "#FBBF24",
+        garnish: "orange_cherry",
+        ingredients: [
+          { tr: "Tekila", en: "Tequila" },
+          { tr: "Portakal Suyu", en: "Orange Juice" },
+          { tr: "Nar Şurubu", en: "Grenadine Syrup" }
+        ],
+        tags: [
+          { tr: "Narenciye", en: "Citrus" },
+          { tr: "Tatlı & Canlı", en: "Sweet & Vibrant" }
+        ],
+        desc: {
+          tr: "Gün doğumunu andıran renk geçişiyle tekila, portakal suyu ve nar şurubunun enerjik uyumu.",
+          en: "Named for its sunrise gradient, combining smooth tequila with bright orange juice and grenadine."
+        }
+      },
+      {
+        id: 3,
+        name: "DAIQUIRI",
+        price: "450 TL",
+        signature: false,
+        bg: "#5E7354",
+        glass: "coupe",
+        liquidColor: "#D9F99D",
+        gradientTop: "#ECFCCB",
+        garnish: "lime",
+        ingredients: [
+          { tr: "Beyaz Rom (1 1/2 oz)", en: "White Rum (1 1/2 oz)" },
+          { tr: "Misket Limonu Suyu (1 oz)", en: "Lime Juice (1 oz)" },
+          { tr: "Şeker Şurubu (1/2 oz)", en: "Simple Syrup (1/2 oz)" }
+        ],
+        tags: [
+          { tr: "Ekşi & Dengeli", en: "Sour & Balanced" },
+          { tr: "Klasik", en: "Classic" }
+        ],
+        desc: {
+          tr: "Beyaz rom, taze sıkılmış misket limonu suyu ve şeker şurubunun kusursuz dengesi.",
+          en: "The timeless balance of crisp white rum, freshly squeezed lime juice, and simple syrup."
+        }
+      },
+      {
+        id: 4,
+        name: "KALEİÇİ SPRITZ",
+        price: "450 TL",
+        signature: false,
+        bg: "#C85A32",
+        glass: "wine",
+        liquidColor: "#EA580C",
+        gradientTop: "#FB923C",
+        garnish: "orange",
+        ingredients: [
+          { tr: "Aperol", en: "Aperol" },
+          { tr: "Prosecco", en: "Prosecco" },
+          { tr: "Soda", en: "Soda" }
+        ],
+        tags: [
+          { tr: "Köpüklü", en: "Sparkling" },
+          { tr: "Hafif Acımsı", en: "Bittersweet" },
+          { tr: "Aperitif", en: "Aperitif" }
+        ],
+        desc: {
+          tr: "Kaleiçi akşamlarına özel; Aperol, köpüklü Prosecco ve sodanın ferahlatıcı birleşimi.",
+          en: "Crafted for Oldtown evenings; a crisp, bubbly blend of Aperol, Prosecco, and sparkling soda."
+        }
+      },
+      {
+        id: 5,
+        name: "LONG ISLAND",
+        price: "700 TL",
+        signature: false,
+        bg: "#2B4C4E",
+        glass: "highball",
+        liquidColor: "#451A03",
+        gradientTop: "#92400E",
+        garnish: "lemon",
+        ingredients: [
+          { tr: "Rom", en: "Rum" },
+          { tr: "Votka", en: "Vodka" },
+          { tr: "Cin", en: "Gin" },
+          { tr: "Tekila", en: "Tequila" },
+          { tr: "Portakal Likörü", en: "Triple Sec" },
+          { tr: "Kola", en: "Cola" }
+        ],
+        tags: [
+          { tr: "Yüksek Alkol", en: "Strong" },
+          { tr: "Klasik", en: "Classic" }
+        ],
+        desc: {
+          tr: "Beş beyaz içkinin portakal likörü ve kola ile harmanlandığı güçlü ve ikonik kokteyl.",
+          en: "An iconic high-spirit blend of rum, vodka, gin, tequila, and triple sec topped with cola."
+        }
+      },
+      {
+        id: 6,
+        name: "COSMOPOLITAN",
+        price: "450 TL",
+        signature: false,
+        bg: "#7A2E35",
+        glass: "martini",
+        liquidColor: "#DB2777",
+        gradientTop: "#F472B6",
+        garnish: "lime_twist",
+        ingredients: [
+          { tr: "Votka", en: "Vodka" },
+          { tr: "Portakal Likörü", en: "Triple Sec" },
+          { tr: "Kızılcık Şurubu", en: "Cranberry Syrup" },
+          { tr: "Misket Limonu Şurubu", en: "Lime Syrup" }
+        ],
+        tags: [
+          { tr: "Meyvemsi", en: "Fruity" },
+          { tr: "Şık & Zarif", en: "Crisp & Chic" }
+        ],
+        desc: {
+          tr: "Kızılcık ve misket limonu notalarının votka ve portakal likörüyle zarif uyumu.",
+          en: "Vibrant cranberry and tangy lime notes shaken smoothly with vodka and triple sec."
+        }
+      },
+      {
+        id: 7,
+        name: "PASSION MARTINI",
+        price: "550 TL",
+        signature: true,
+        bg: "#D49A42",
+        glass: "martini",
+        liquidColor: "#D97706",
+        gradientTop: "#FBBF24",
+        garnish: "passion",
+        ingredients: [
+          { tr: "Çarkıfelek Meyvesi", en: "Passion Fruit" },
+          { tr: "Narenciye Karışımı", en: "Citrus Blend" },
+          { tr: "Vanilya", en: "Vanilla" },
+          { tr: "Votka", en: "Vodka" }
+        ],
+        tags: [
+          { tr: "İmza Kokteyl", en: "Signature" },
+          { tr: "Tropikal", en: "Tropical" },
+          { tr: "Vanilya & Narenciye", en: "Vanilla & Citrus" }
+        ],
+        desc: {
+          tr: "Boho Bar'ın imza kokteyllerinden; egzotik çarkıfelek meyvesi, yumuşak vanilya ve narenciye dokunuşu.",
+          en: "A Boho Bar signature combining exotic passion fruit, silky vanilla, and bright citrus with vodka."
+        }
+      },
+      {
+        id: 8,
+        name: "JAGERBOMB",
+        price: "550 TL",
+        signature: false,
+        bg: "#2B4C4E",
+        glass: "rocks",
+        liquidColor: "#291509",
+        gradientTop: "#D97706",
+        garnish: "none",
+        ingredients: [
+          { tr: "Jägermeister", en: "Jäger" },
+          { tr: "Enerji İçeceği", en: "Energy Drink" }
+        ],
+        tags: [
+          { tr: "Enerjik", en: "Energetic" },
+          { tr: "Bitkisel", en: "Herbal" }
+        ],
+        desc: {
+          tr: "56 farklı bitki özlü Jägermeister'ın buz gibi enerji içeceği ile buluşması.",
+          en: "Herbal Jägermeister dropped into chilled energy drink for a bold, energetic kick."
+        }
+      },
+      {
+        id: 9,
+        name: "LYNCHBURG LEMONADE",
+        price: "600 TL",
+        signature: false,
+        bg: "#D49A42",
+        glass: "mason",
+        liquidColor: "#FDE047",
+        gradientTop: "#FEF9C3",
+        garnish: "lemon",
+        ingredients: [
+          { tr: "Jack Daniel's", en: "Jack Daniel's" },
+          { tr: "Portakal Likörü", en: "Triple Sec" },
+          { tr: "Limonata", en: "Lemonade" },
+          { tr: "Sprite", en: "Sprite" }
+        ],
+        tags: [
+          { tr: "Viski Bazlı", en: "Whiskey Base" },
+          { tr: "Ferahlatıcı", en: "Refreshing" }
+        ],
+        desc: {
+          tr: "Tennessee viskisi Jack Daniel's'ın ev yapımı limonata tadında ferah yorumu.",
+          en: "Jack Daniel's Tennessee whiskey brightened with triple sec, zesty lemonade, and Sprite."
+        }
+      },
+      {
+        id: 10,
+        name: "BLACK RUSSIAN",
+        price: "500 TL",
+        signature: false,
+        bg: "#2B4C4E",
+        glass: "rocks",
+        liquidColor: "#1C100B",
+        gradientTop: "#4A2511",
+        garnish: "none",
+        ingredients: [
+          { tr: "Votka", en: "Vodka" },
+          { tr: "Kahve Likörü", en: "Coffee Liqueur" }
+        ],
+        tags: [
+          { tr: "Kahve", en: "Coffee" },
+          { tr: "Sert & Yoğun", en: "Bold & Rich" }
+        ],
+        desc: {
+          tr: "Kavrulmuş kahve likörü ve saf votkanın sade ama güçlü birlikteliği.",
+          en: "A rich, minimalist classic pairing bold roasted coffee liqueur with crisp vodka."
+        }
+      },
+      {
+        id: 11,
+        name: "WHITE RUSSIAN",
+        price: "500 TL",
+        signature: false,
+        bg: "#8B5A2B",
+        glass: "rocks",
+        liquidColor: "#78350F",
+        gradientTop: "#F5EFE6",
+        garnish: "none",
+        ingredients: [
+          { tr: "Votka", en: "Vodka" },
+          { tr: "Kahve Likörü", en: "Coffee Liqueur" },
+          { tr: "Krema veya Süt", en: "Cream or Milk" }
+        ],
+        tags: [
+          { tr: "Kremamsı", en: "Creamy" },
+          { tr: "Kahve", en: "Coffee" }
+        ],
+        desc: {
+          tr: "Kahve likörü ve votkanın kadifemsi krema veya süt ile yumuşatılmış hali.",
+          en: "Velvety and indulgent; coffee liqueur and vodka layered with smooth cream or milk."
+        }
+      },
+      {
+        id: 12,
+        name: "ESPRESSO MARTINI",
+        price: "500 TL",
+        signature: false,
+        bg: "#3B2820",
+        glass: "martini",
+        liquidColor: "#27140C",
+        gradientTop: "#D6BFA9",
+        garnish: "coffee_beans",
+        ingredients: [
+          { tr: "Votka", en: "Vodka" },
+          { tr: "Kahve Likörü", en: "Coffee Liqueur" },
+          { tr: "Espresso", en: "Espresso" }
+        ],
+        tags: [
+          { tr: "Taze Espresso", en: "Fresh Espresso" },
+          { tr: "Köpüklü", en: "Velvety Foam" }
+        ],
+        desc: {
+          tr: "Taze çekilmiş espresso, kahve likörü ve votkanın zengin köpüklü uyumu.",
+          en: "Freshly pulled espresso shaken vigorously with coffee liqueur and vodka for a rich crema."
+        }
+      },
+      {
+        id: 13,
+        name: "BOHO SUNSET",
+        price: "500 TL",
+        signature: false,
+        bg: "#C85A32",
+        glass: "highball",
+        liquidColor: "#9F1239",
+        gradientTop: "#F97316",
+        garnish: "orange_pom",
+        ingredients: [
+          { tr: "Portakal", en: "Orange" },
+          { tr: "Nar", en: "Pomegranate" },
+          { tr: "Votka", en: "Vodka" }
+        ],
+        tags: [
+          { tr: "Nar & Portakal", en: "Pomegranate & Orange" },
+          { tr: "Ferah", en: "Refreshing" }
+        ],
+        desc: {
+          tr: "Akdeniz narının mayhoş tadı ile tatlı portakalın votka eşliğindeki uyumu.",
+          en: "Mediterranean pomegranate meets sweet orange and crisp vodka in a sunset-hued glass."
+        }
+      },
+      {
+        id: 14,
+        name: "PASSION BREEZE",
+        price: "550 TL",
+        signature: true,
+        bg: "#D49A42",
+        glass: "coupe",
+        liquidColor: "#F59E0B",
+        gradientTop: "#FDE68A",
+        garnish: "passion",
+        ingredients: [
+          { tr: "Çarkıfelek Meyvesi", en: "Passion Fruit" },
+          { tr: "Misket Limonu", en: "Lime" },
+          { tr: "Votka", en: "Vodka" }
+        ],
+        tags: [
+          { tr: "İmza Kokteyl", en: "Signature" },
+          { tr: "Egzotik & Ferah", en: "Exotic & Crisp" }
+        ],
+        desc: {
+          tr: "Çarkıfelek meyvesi ve taze misket limonunun serinletici esintisi.",
+          en: "A refreshing Boho signature balancing tropical passion fruit with zesty lime and vodka."
+        }
+      },
+      {
+        id: 15,
+        name: "BOHO MOJITO",
+        price: "550 TL",
+        signature: false,
+        bg: "#5E7354",
+        glass: "highball",
+        liquidColor: "#86EFAC",
+        gradientTop: "#DCFCE7",
+        garnish: "mint_lime",
+        ingredients: [
+          { tr: "Nane", en: "Mint" },
+          { tr: "Soda", en: "Soda" },
+          { tr: "Misket Limonu", en: "Lime" },
+          { tr: "Rom", en: "Rum" }
+        ],
+        tags: [
+          { tr: "Taze Nane", en: "Fresh Mint" },
+          { tr: "Çok Ferah", en: "Ultra Refreshing" }
+        ],
+        desc: {
+          tr: "Taze nane yaprakları, misket limonu, beyaz rom ve sodanın vazgeçilmez ferahlığı.",
+          en: "Crushed fresh mint leaves, tangy lime, smooth rum, and sparkling soda over crushed ice."
+        }
+      },
+      {
+        id: 16,
+        name: "BOHO COLADA",
+        price: "550 TL",
+        signature: false,
+        bg: "#2B4C4E",
+        glass: "hurricane",
+        liquidColor: "#FEF3C7",
+        gradientTop: "#FFFBEB",
+        garnish: "pineapple",
+        ingredients: [
+          { tr: "Hindistan Cevizi Şurubu", en: "Coconut Syrup" },
+          { tr: "Ananas", en: "Pineapple" },
+          { tr: "Rom", en: "Rum" }
+        ],
+        tags: [
+          { tr: "Tropikal", en: "Tropical" },
+          { tr: "Hindistan Cevizi", en: "Coconut" }
+        ],
+        desc: {
+          tr: "Ananas ve hindistan cevizi aromalarının rom ile birleştiği egzotik ada kokteyli.",
+          en: "Creamy coconut and sweet pineapple blended with rum for a true tropical escape."
+        }
+      },
+      {
+        id: 17,
+        name: "DESERT ROSE",
+        price: "500 TL",
+        signature: false,
+        bg: "#7A2E35",
+        glass: "rocks",
+        liquidColor: "#881337",
+        gradientTop: "#BE123C",
+        garnish: "pom",
+        ingredients: [
+          { tr: "Nar", en: "Pomegranate" },
+          { tr: "Viski", en: "Whiskey" }
+        ],
+        tags: [
+          { tr: "Viski & Nar", en: "Whiskey & Pomegranate" },
+          { tr: "Karakterli", en: "Characterful" }
+        ],
+        desc: {
+          tr: "Viskinin odunsu karakteri ile narın zengin mayhoşluğunun sıra dışı buluşması.",
+          en: "Rich ruby pomegranate notes paired with the warm, oaky depth of whiskey."
+        }
+      },
+      {
+        id: 18,
+        name: "BOHO OLD FASHION",
+        price: "600 TL",
+        signature: true,
+        bg: "#2B4C4E",
+        glass: "rocks",
+        liquidColor: "#9A3412",
+        gradientTop: "#D97706",
+        garnish: "orange_twist",
+        ingredients: [
+          { tr: "Portakal", en: "Orange" },
+          { tr: "Misket Limonu", en: "Lime" },
+          { tr: "Şeker", en: "Sugar" },
+          { tr: "Viski", en: "Whiskey" }
+        ],
+        tags: [
+          { tr: "İmza Kokteyl", en: "Signature" },
+          { tr: "Aromatik & Sert", en: "Aromatic & Spirit-Forward" }
+        ],
+        desc: {
+          tr: "Klasik Old Fashioned'ın portakal ve misket limonu kabuğu aromalarıyla Boho dokunuşu.",
+          en: "Boho's signature twist on the classic Old Fashioned with bright orange, lime, sugar, and whiskey."
+        }
+      },
+      {
+        id: 19,
+        name: "BOHO PHOENIX",
+        price: "600 TL",
+        signature: true,
+        bg: "#7A2E35",
+        glass: "highball",
+        liquidColor: "#9D174D",
+        gradientTop: "#F43F5E",
+        garnish: "flower_pineapple",
+        ingredients: [
+          { tr: "Nar Çiçeği", en: "Pomegranate Flower" },
+          { tr: "Ananas", en: "Pineapple" },
+          { tr: "Vanilya", en: "Vanilla" },
+          { tr: "Rom", en: "Rum" }
+        ],
+        tags: [
+          { tr: "İmza Kokteyl", en: "Signature" },
+          { tr: "Çiçeksi & Tropikal", en: "Floral & Tropical" }
+        ],
+        desc: {
+          tr: "Nar çiçeği, tatlı ananas, yumuşak vanilya ve romun büyüleyici imza reçetesi.",
+          en: "An enchanting signature blend of hibiscus/pomegranate flower, pineapple, vanilla, and rum."
+        }
+      },
+      {
+        id: 20,
+        name: "SATSUMA",
+        price: "550 TL",
+        signature: false,
+        bg: "#C85A32",
+        glass: "coupe",
+        liquidColor: "#EA580C",
+        gradientTop: "#FDBA74",
+        garnish: "orange",
+        ingredients: [
+          { tr: "Bodrum Mandalinası", en: "Bodrum Mandarin" },
+          { tr: "Narenciye Karışımı", en: "Citrus Mixture" },
+          { tr: "Cin", en: "Gin" }
+        ],
+        tags: [
+          { tr: "Bodrum Mandalinası", en: "Bodrum Mandarin" },
+          { tr: "Botanik & Ferah", en: "Botanical & Fresh" }
+        ],
+        desc: {
+          tr: "Kokulu Bodrum mandalinası ve taze narenciye karışımının botanik cin ile uyumu.",
+          en: "Fragrant Bodrum mandarin and zesty citrus blended harmoniously with botanical gin."
+        }
+      },
+      {
+        id: 21,
+        name: "GIN SOUR",
+        price: "550 TL",
+        signature: false,
+        bg: "#5E7354",
+        glass: "rocks",
+        liquidColor: "#F43F5E",
+        gradientTop: "#FDA4AF",
+        garnish: "grapefruit",
+        ingredients: [
+          { tr: "Greyfurt", en: "Grapefruit" },
+          { tr: "Portakal", en: "Orange" },
+          { tr: "Limon", en: "Lemon" },
+          { tr: "Cin", en: "Gin" }
+        ],
+        tags: [
+          { tr: "Narenciye Patlaması", en: "Citrus Burst" },
+          { tr: "Ekşi & Ferah", en: "Tangy & Crisp" }
+        ],
+        desc: {
+          tr: "Pembe greyfurt, portakal ve limonun cin ile buluştuğu canlı ve ekşimsi klasik.",
+          en: "A vibrant citrus medley of grapefruit, orange, and lemon shaken briskly with gin."
+        }
+      },
+      {
+        id: 22,
+        name: "WHITE PEACH",
+        price: "600 TL",
+        signature: false,
+        bg: "#C87D7B",
+        glass: "coupe",
+        liquidColor: "#FBCFE8",
+        gradientTop: "#FCE7F3",
+        garnish: "peach",
+        ingredients: [
+          { tr: "Beyaz Çay", en: "White Tea" },
+          { tr: "Şeftali", en: "Peach" },
+          { tr: "Cin", en: "Gin" }
+        ],
+        tags: [
+          { tr: "Zarif & Yumuşak", en: "Delicate & Smooth" },
+          { tr: "Şeftali & Beyaz Çay", en: "Peach & White Tea" }
+        ],
+        desc: {
+          tr: "Demlenmiş beyaz çay notaları, olgun şeftali ve cinin ipeksi, zarif birleşimi.",
+          en: "Delicate white tea aromatics infused with juicy peach and crisp botanical gin."
+        }
+      },
+      {
+        id: 23,
+        name: "TUXEDO",
+        price: "550 TL",
+        signature: false,
+        bg: "#D49A42",
+        glass: "coupe",
+        liquidColor: "#FCD34D",
+        gradientTop: "#FEF3C7",
+        garnish: "lemon_twist",
+        ingredients: [
+          { tr: "Limon", en: "Lemon" },
+          { tr: "Vanilya", en: "Vanilla" },
+          { tr: "Şeftali", en: "Peach" },
+          { tr: "Viski", en: "Whiskey" }
+        ],
+        tags: [
+          { tr: "Viski & Şeftali", en: "Whiskey & Peach" },
+          { tr: "Dengeli", en: "Smooth & Balanced" }
+        ],
+        desc: {
+          tr: "Viskinin sıcaklığını şeftali, vanilya ve taze limon dokunuşuyla yumuşatan özel karışım.",
+          en: "Smooth whiskey balanced with sweet peach, warm vanilla, and a bright squeeze of lemon."
+        }
+      },
+      {
+        id: 24,
+        name: "MARGARITA",
+        price: "550 TL",
+        signature: false,
+        bg: "#5E7354",
+        glass: "margarita",
+        liquidColor: "#BEF264",
+        gradientTop: "#ECFCCB",
+        garnish: "lime_salt",
+        ingredients: [
+          { tr: "Limon", en: "Lemon" },
+          { tr: "Agave Şurubu", en: "Agave Syrup" },
+          { tr: "Tekila", en: "Tequila" }
+        ],
+        tags: [
+          { tr: "Meksika Klasiği", en: "Mexican Classic" },
+          { tr: "Tuzlu Kenar & Ekşi", en: "Salted Rim & Tart" }
+        ],
+        desc: {
+          tr: "Tuz kenarlı kadehte tekila, taze limon ve doğal agave şurubunun zamansız uyumu.",
+          en: "Crisp tequila, fresh lemon, and organic agave syrup served in a classic salt-rimmed glass."
+        }
+      },
+      {
+        id: 25,
+        name: "NEGRONI",
+        price: "500 TL",
+        signature: false,
+        bg: "#7A2E35",
+        glass: "rocks",
+        liquidColor: "#991B1B",
+        gradientTop: "#DC2626",
+        garnish: "orange",
+        ingredients: [
+          { tr: "Tatlı Kırmızı Vermut", en: "Sweet Red Vermouth" },
+          { tr: "Campari", en: "Campari" },
+          { tr: "Cin", en: "Gin" }
+        ],
+        tags: [
+          { tr: "İtalyan Aperitifi", en: "Italian Aperitivo" },
+          { tr: "Bitter & Aromatik", en: "Bitter & Aromatic" }
+        ],
+        desc: {
+          tr: "Eşit oranlarda cin, Campari ve tatlı kırmızı vermutun ikonik İtalyan uyumu.",
+          en: "The quintessential Italian aperitivo: equal parts gin, bitter Campari, and sweet red vermouth."
+        }
+      }
+    ];
+
+    const OTHER_CATEGORIES = [
+      {
+        id: "shots",
+        title: { tr: "SHOTS", en: "SHOTS" },
+        subtitle: { tr: "Tekli & 3+1 Özel Setler", en: "Single & 3+1 Party Sets" },
+        items: [
+          { name: "Tequila Shot", price: "180 TL" },
+          { name: "Jager Shot", price: "200 TL" },
+          { name: "Shanky Shot", price: "190 TL" },
+          { name: "3+1 Tequila", price: "600 TL", highlight: true },
+          { name: "3+1 Jagermeister", price: "750 TL", highlight: true },
+          { name: "3+1 Shanky", price: "700 TL", highlight: true }
+        ]
+      },
+      {
+        id: "beers",
+        title: { tr: "BİRALAR / BEERS", en: "BEERS" },
+        subtitle: { tr: "Şişe & Özel Seçkiler", en: "Bottled & Craft Selections" },
+        items: [
+          { name: "Tuborg Ice", price: "250 TL" },
+          { name: "Efes Malt", price: "300 TL" },
+          { name: "Efes Green", price: "350 TL" },
+          { name: "Bomonti", price: "350 TL" },
+          { name: "Carlsberg", price: "300 TL" },
+          { name: "Carlsberg Luna", price: "310 TL" },
+          { name: "Belfast", price: "300 TL", badge: "NEW" },
+          { name: "Blanc", price: "325 TL" },
+          { name: "Soul", price: "330 TL" },
+          { name: "Desperados", price: "330 TL" },
+          { name: "Tuborg Filtresiz", price: "300 TL" }
+        ]
+      },
+      {
+        id: "draft",
+        title: { tr: "FIÇI BİRALAR / DRAFT BEERS", en: "DRAFT BEERS" },
+        subtitle: { tr: "Soğuk Fıçı Servis", en: "Freshly Poured Draft" },
+        items: [
+          { name: "Tuborg Fıçı 50 cl", price: "220 TL" },
+          { name: "Tuborg Fıçı 30 cl", price: "200 TL" },
+          { name: "Carlsberg Fıçı 50 cl", price: "250 TL" },
+          { name: "Carlsberg Fıçı 30 cl", price: "220 TL" }
+        ]
+      },
+      {
+        id: "whiskies",
+        title: { tr: "VİSKİLER / WHISKIES", en: "WHISKIES" },
+        subtitle: { tr: "Blended, Bourbon & Single Malt", en: "Blended, Bourbon & Single Malt" },
+        items: [
+          { name: "Ballantine's", price: "550 TL" },
+          { name: "Jack Daniel's", price: "550 TL" },
+          { name: "Jim Beam", price: "550 TL" },
+          { name: "Johnnie Walker", price: "550 TL" },
+          { name: "J.P. Wiser's", price: "550 TL" },
+          { name: "Pike Creek", price: "550 TL" },
+          { name: "Jameson", price: "600 TL" },
+          { name: "Chivas Regal", price: "650 TL" },
+          { name: "Gentleman Jack", price: "650 TL" },
+          { name: "Woodford Reserve", price: "650 TL" },
+          { name: "Glenfiddich", price: "750 TL" },
+          { name: "Monkey Shoulder", price: "750 TL" },
+          { name: "Benriach", price: "750 TL" },
+          { name: "Single Barrel", price: "750 TL" }
+        ]
+      },
+      {
+        id: "imports",
+        title: { tr: "İTHAL & YERLİ (5CL) / IMPORTS", en: "IMPORTS (5CL)" },
+        subtitle: { tr: "5 cl Kadeh Servis", en: "5 cl Pour" },
+        items: [
+          { name: "Beefeater Gin", price: "550 TL" },
+          { name: "Local Gin", price: "400 TL" },
+          { name: "Vodka", price: "400 TL" }
+        ]
+      },
+      {
+        id: "wines",
+        title: { tr: "ŞARAPLAR / WINES", en: "WINES" },
+        subtitle: { tr: "Kadeh Seçenekleri", en: "By the Glass" },
+        items: [
+          { name: "Red Wine (Kırmızı Şarap)", price: "300 TL" },
+          { name: "White Wine (Beyaz Şarap)", price: "300 TL" },
+          { name: "Rosé Wine (Roze Şarap)", price: "300 TL" },
+          { name: "Sweet Wine (Tatlı Şarap)", price: "300 TL" },
+          { name: "Champagne (Şampanya)", price: "450 TL" }
+        ]
+      },
+      {
+        id: "soft",
+        title: { tr: "MEŞRUBATLAR / SOFT DRINKS", en: "SOFT DRINKS" },
+        subtitle: { tr: "Alkolsüz Serinleticiler", en: "Non-Alcoholic Refreshments" },
+        items: [
+          { name: "Water (Su)", price: "50 TL" },
+          { name: "Mineral Water (Maden Suyu)", price: "100 TL" },
+          { name: "Coca-Cola / Fanta / Sprite", price: "150 TL" },
+          { name: "Fruit Juice (Meyve Suyu)", price: "150 TL" },
+          { name: "Red Bull", price: "200 TL" },
+          { name: "Schweppes", price: "180 TL" },
+          { name: "Churchill", price: "150 TL" },
+          { name: "Mediterranean Lemonade (Akdeniz Limonatası)", price: "200 TL" }
+        ]
+      },
+      {
+        id: "hot",
+        title: { tr: "SICAK İÇECEKLER / HOT DRINKS", en: "HOT DRINKS" },
+        subtitle: { tr: "Çay & Kahve Çeşitleri", en: "Tea & Coffee" },
+        items: [
+          { name: "Tea (Çay)", price: "150 TL" },
+          { name: "Turkish Coffee (Türk Kahvesi)", price: "200 TL" },
+          { name: "Americano", price: "200 TL" },
+          { name: "Latte", price: "200 TL" },
+          { name: "Cappuccino", price: "200 TL" },
+          { name: "Hot Chocolate (Sıcak Çikolata)", price: "200 TL" }
+        ]
+      },
+      {
+        id: "foods",
+        title: { tr: "YİYECEKLER / FOODS", en: "FOODS" },
+        subtitle: { tr: "Atıştırmalıklar & Sıcaklar", en: "Bar Snacks & Bites" },
+        items: [
+          {
+            name: "Beer Plate (Bira Tabağı)",
+            desc: "Fries, Onion Rings, Chicken Nuggets, Sausage, Sigara Böreği",
+            price: "400 TL"
+          },
+          { name: "Chips (Patates Cips)", price: "250 TL" },
+          { name: "Crispy Chicken (Çıtır Tavuk)", price: "400 TL" },
+          { name: "Chicken Burger (Tavuk Burger)", price: "400 TL" },
+          { name: "Olives (Zeytin)", price: "120 TL" },
+          { name: "Salted Peanuts (Tuzlu Fıstık)", price: "150 TL" },
+          { name: "Mixed Nuts (Karışık Çerez)", price: "250 TL" },
+          { name: "Onion Rings (Soğan Halkası)", price: "200 TL" }
+        ]
+      }
+    ];
+
+    // ==========================================
+    // 2. STATE & UI TRANSLATIONS
+    // ==========================================
+    let currentLang = 'tr';
+    let activeCategory = 'all';
+    let searchQuery = '';
+    let activeCocktailIndex = 0;
+
+    const I18N = {
+      tr: {
+        all: "Tümü",
+        cocktails: "Kokteyller (25)",
+        shots: "Shots",
+        beers: "Biralar",
+        draft: "Fıçı Bira",
+        whiskies: "Viskiler",
+        imports: "İthal",
+        wines: "Şaraplar",
+        soft: "Meşrubat",
+        hot: "Sıcak",
+        foods: "Yiyecek",
+        searchPlaceholder: "Kokteyl, içecek veya içerik ara... (Örn: Gin, Passion, Efes)",
+        hint: "İçeriklerini ve tat notlarını görmek için kokteyl kartlarına dokunun.",
+        tapDetails: "İçerik için dokun",
+        ingHeading: "İÇİNDEKİLER / INGREDIENTS",
+        prev: "Önceki Kokteyl",
+        next: "Sonraki Kokteyl",
+        emptyTitle: "Sonuç bulunamadı",
+        emptySub: "Farklı bir içecek adı veya içerik aramayı deneyin.",
+        footer: "Fiyatlarımıza KDV dahildir • Oldtown / Kaleiçi",
+        qrHelp: "Bu QR kodu masalarınıza yerleştirebilir veya görsel olarak indirip müşterilerinizle paylaşabilirsiniz.",
+        downloadQr: "QR İndir (PNG)",
+        copyLink: "Linki Kopyala"
+      },
+      en: {
+        all: "All Menu",
+        cocktails: "Cocktails (25)",
+        shots: "Shots",
+        beers: "Beers",
+        draft: "Draft",
+        whiskies: "Whiskies",
+        imports: "Imports",
+        wines: "Wines",
+        soft: "Soft Drinks",
+        hot: "Hot Drinks",
+        foods: "Foods",
+        searchPlaceholder: "Search cocktail, drink or ingredient... (e.g. Gin, Passion)",
+        hint: "Tap any cocktail card to view full ingredients and tasting notes.",
+        tapDetails: "Tap for ingredients",
+        ingHeading: "INGREDIENTS / İÇİNDEKİLER",
+        prev: "Previous",
+        next: "Next Cocktail",
+        emptyTitle: "No matching items",
+        emptySub: "Try searching for a different drink or ingredient.",
+        footer: "VAT included in all prices • Oldtown / Kaleiçi",
+        qrHelp: "Place this QR code on your tables or download it as an image to share with your guests.",
+        downloadQr: "Download QR",
+        copyLink: "Copy Link"
+      }
+    };
+
+    // ==========================================
+    // 3. BESPOKE SVG COCKTAIL GLASS GENERATOR
+    // ==========================================
+    function getCocktailSVG(c) {
+      const uid = `grad_${c.id}_${Math.random().toString(36).slice(2, 6)}`;
+      let garnishSVG = '';
+
+      if (c.garnish.includes('orange')) {
+        garnishSVG += `<circle cx="72" cy="26" r="11" fill="#F97316" stroke="#FFF7ED" stroke-width="2"/><circle cx="72" cy="26" r="7" fill="#FB923C" stroke="#FFF7ED" stroke-width="1" stroke-dasharray="2 2"/>`;
+      }
+      if (c.garnish.includes('lemon')) {
+        garnishSVG += `<circle cx="72" cy="26" r="10" fill="#FACC15" stroke="#FEFCE8" stroke-width="2"/>`;
+      }
+      if (c.garnish.includes('lime')) {
+        garnishSVG += `<circle cx="73" cy="28" r="10" fill="#65A30D" stroke="#ECFCCB" stroke-width="2"/>`;
+      }
+      if (c.garnish.includes('cherry')) {
+        garnishSVG += `<circle cx="63" cy="22" r="4.5" fill="#991B1B"/><path d="M63 18 Q68 10 74 12" stroke="#451A03" stroke-width="1.5" fill="none"/>`;
+      }
+      if (c.garnish === 'passion') {
+        garnishSVG += `<circle cx="70" cy="30" r="9" fill="#78350F" stroke="#FDE68A" stroke-width="2"/><circle cx="70" cy="30" r="6" fill="#F59E0B"/><circle cx="68" cy="29" r="1" fill="#451A03"/><circle cx="72" cy="31" r="1" fill="#451A03"/>`;
+      }
+      if (c.garnish === 'pineapple') {
+        garnishSVG += `<polygon points="65,28 84,14 82,32" fill="#FACC15" stroke="#FEF08A" stroke-width="1"/><path d="M74 18 L78 6 L82 16" fill="#15803D"/>`;
+      }
+      if (c.garnish === 'mint_lime') {
+        garnishSVG += `<ellipse cx="66" cy="22" rx="7" ry="4" transform="rotate(-25 66 22)" fill="#16A34A"/><ellipse cx="74" cy="25" rx="6" ry="3.5" transform="rotate(20 74 25)" fill="#22C55E"/>`;
+      }
+      if (c.garnish === 'grapefruit') {
+        garnishSVG += `<circle cx="72" cy="32" r="11" fill="#FB7185" stroke="#FFE4E6" stroke-width="2"/>`;
+      }
+      if (c.garnish === 'peach') {
+        garnishSVG += `<path d="M64 28 C64 18, 78 18, 78 28 C78 34, 71 36, 71 36 C71 36, 64 34, 64 28 Z" fill="#FB923C"/>`;
+      }
+      if (c.garnish === 'flower_pineapple') {
+        garnishSVG += `<circle cx="64" cy="24" r="7" fill="#E11D48"/><circle cx="64" cy="24" r="2.5" fill="#FDE047"/><polygon points="70,26 84,15 80,29" fill="#FACC15"/>`;
+      }
+      if (c.garnish === 'coffee_beans') {
+        garnishSVG += `<ellipse cx="47" cy="35" rx="2.5" ry="1.6" fill="#3E1F0D"/><ellipse cx="53" cy="35" rx="2.5" ry="1.6" fill="#3E1F0D"/>`;
+      }
+
+      let glassBody = '';
+      if (c.glass === 'martini' || c.glass === 'coupe') {
+        const bowl = c.glass === 'martini'
+          ? `<polygon points="24,32 76,32 50,62" fill="url(#${uid})" />
+             <polygon points="22,30 78,30 50,64" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.2" stroke-linejoin="round"/>`
+          : `<path d="M25,32 C25,52 75,52 75,32 Z" fill="url(#${uid})" />
+             <path d="M23,30 C23,54 77,54 77,30 Z" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.2"/>`;
+        glassBody = `
+          ${garnishSVG}
+          ${bowl}
+          <line x1="50" y1="${c.glass === 'martini' ? 64 : 48}" x2="50" y2="88" stroke="rgba(255,255,255,0.85)" stroke-width="2.5"/>
+          <ellipse cx="50" cy="89" rx="16" ry="3.5" fill="rgba(255,255,255,0.85)"/>
+        `;
+      } else if (c.glass === 'margarita') {
+        glassBody = `
+          ${garnishSVG}
+          <path d="M22,30 L78,30 C76,42 64,44 62,50 C60,56 40,56 38,50 C36,44 24,42 22,30 Z" fill="url(#${uid})"/>
+          <path d="M21,29 L79,29 C77,42 64,44 62,50 C60,57 40,57 38,50 C36,44 23,42 21,29 Z" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+          <line x1="50" y1="55" x2="50" y2="88" stroke="rgba(255,255,255,0.85)" stroke-width="2.5"/>
+          <ellipse cx="50" cy="89" rx="16" ry="3.5" fill="rgba(255,255,255,0.85)"/>
+        `;
+      } else if (c.glass === 'wine' || c.glass === 'hurricane') {
+        glassBody = `
+          ${garnishSVG}
+          <path d="M32,26 C30,52 36,64 50,64 C64,64 70,52 68,26 Z" fill="url(#${uid})"/>
+          <path d="M31,24 C29,52 35,65 50,65 C65,65 71,52 69,24 Z" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.2"/>
+          <line x1="50" y1="65" x2="50" y2="88" stroke="rgba(255,255,255,0.85)" stroke-width="2.5"/>
+          <ellipse cx="50" cy="89" rx="15" ry="3.5" fill="rgba(255,255,255,0.85)"/>
+        `;
+      } else if (c.glass === 'rocks') {
+        glassBody = `
+          ${garnishSVG}
+          <rect x="30" y="42" width="40" height="44" rx="4" fill="url(#${uid})"/>
+          <rect x="35" y="48" width="12" height="12" rx="2" fill="rgba(255,255,255,0.28)" transform="rotate(12 41 54)"/>
+          <rect x="51" y="54" width="12" height="12" rx="2" fill="rgba(255,255,255,0.24)" transform="rotate(-8 57 60)"/>
+          <rect x="29" y="36" width="42" height="52" rx="5" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.3"/>
+          <line x1="29" y1="83" x2="71" y2="83" stroke="rgba(255,255,255,0.6)" stroke-width="3"/>
+        `;
+      } else {
+        // Highball / Mason
+        glassBody = `
+          ${garnishSVG}
+          <line x1="58" y1="14" x2="52" y2="75" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="34" y="30" width="32" height="56" rx="4" fill="url(#${uid})"/>
+          <rect x="38" y="38" width="10" height="10" rx="2" fill="rgba(255,255,255,0.25)"/>
+          <rect x="50" y="52" width="10" height="10" rx="2" fill="rgba(255,255,255,0.22)"/>
+          <rect x="33" y="24" width="34" height="64" rx="5" fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="2.3"/>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible">
+          <defs>
+            <linearGradient id="${uid}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${c.gradientTop}" />
+              <stop offset="100%" stop-color="${c.liquidColor}" />
+            </linearGradient>
+          </defs>
+          <!-- Coaster Shadow -->
+          <ellipse cx="50" cy="91" rx="24" ry="4.5" fill="rgba(30,36,33,0.28)"/>
+          ${glassBody}
+        </svg>
+      `;
+    }
+
+    // ==========================================
+    // 4. RENDER NAVIGATION & MENU SECTIONS
+    // ==========================================
+    function renderCategoryTabs() {
+      const t = I18N[currentLang];
+      const tabs = [
+        { id: 'all', label: t.all },
+        { id: 'cocktails', label: t.cocktails },
+        { id: 'shots', label: t.shots },
+        { id: 'beers', label: t.beers },
+        { id: 'draft', label: t.draft },
+        { id: 'whiskies', label: t.whiskies },
+        { id: 'imports', label: t.imports },
+        { id: 'wines', label: t.wines },
+        { id: 'soft', label: t.soft },
+        { id: 'hot', label: t.hot },
+        { id: 'foods', label: t.foods }
+      ];
+
+      const container = document.getElementById('categoryTabs');
+      container.innerHTML = tabs.map(tab => {
+        const isActive = activeCategory === tab.id;
+        return `
+          <button onclick="selectCategory('${tab.id}')"
+            class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold tracking-wide transition ${
+              isActive
+                ? 'bg-charcoal text-parchment shadow-sm'
+                : 'bg-white/75 text-charcoal/75 border border-charcoal/15 hover:bg-white hover:text-charcoal'
+            }">
+            ${tab.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderMenu() {
+      const t = I18N[currentLang];
+      const container = document.getElementById('menuContainer');
+      const q = searchQuery.trim().toLowerCase();
+      let html = '';
+      let totalMatches = 0;
+
+      // 1. COCKTAILS SECTION
+      if (activeCategory === 'all' || activeCategory === 'cocktails') {
+        const filteredCocktails = COCKTAILS.filter(c => {
+          if (!q) return true;
+          const inName = c.name.toLowerCase().includes(q);
+          const inIng = c.ingredients.some(i => i.tr.toLowerCase().includes(q) || i.en.toLowerCase().includes(q));
+          const inTags = c.tags.some(tg => tg.tr.toLowerCase().includes(q) || tg.en.toLowerCase().includes(q));
+          return inName || inIng || inTags;
+        });
+
+        if (filteredCocktails.length > 0) {
+          totalMatches += filteredCocktails.length;
+          html += `
+            <section id="sec-cocktails" class="space-y-3.5">
+              <div class="flex items-end justify-between border-b-2 border-charcoal/20 pb-2">
+                <div>
+                  <h2 class="font-display text-3xl tracking-wider text-charcoal leading-none">
+                    ${currentLang === 'tr' ? 'KOKTEYLLER / COCKTAILS' : 'SIGNATURE & CLASSIC COCKTAILS'}
+                  </h2>
+                  <p class="font-serif italic text-xs sm:text-sm text-charcoal/70 mt-0.5">
+                    ${currentLang === 'tr' ? 'Özel reçeteler & klasikler • Detay için dokunun' : 'House recipes & timeless classics • Tap for details'}
+                  </p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-bohoTerracotta/15 text-bohoTerracotta font-bold text-xs">
+                  ${filteredCocktails.length}
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+                ${filteredCocktails.map(c => {
+                  const realIndex = COCKTAILS.findIndex(item => item.id === c.id);
+                  const previewIngs = c.ingredients
+                    .slice(0, 3)
+                    .map(i => currentLang === 'tr' ? i.tr : i.en)
+                    .join(' • ');
+
+                  return `
+                    <button onclick="openCocktailModal(${realIndex})"
+                      class="poster-card rounded-2xl overflow-hidden text-left flex flex-col justify-between group focus:outline-none focus:ring-2 focus:ring-bohoTerracotta">
+                      <!-- Vintage Poster Colored Top -->
+                      <div style="background-color: ${c.bg};" class="relative w-full pt-3 pb-2.5 px-2.5 flex flex-col items-center justify-center">
+                        <div class="w-full flex items-center justify-between text-[10px] font-display tracking-widest text-white/90 mb-1">
+                          <span>#${String(c.id).padStart(2, '0')}</span>
+                          ${c.signature ? `<span class="px-1.5 py-0.5 rounded bg-bohoOchre text-charcoal font-sans font-extrabold text-[9px] tracking-tight">★ SIGNATURE</span>` : ''}
+                        </div>
+                        <div class="w-20 h-22 sm:w-24 sm:h-24 transition-transform duration-300 group-hover:scale-105">
+                          ${getCocktailSVG(c)}
+                        </div>
+                      </div>
+
+                      <!-- Bottom Cream Label -->
+                      <div class="p-3 flex-1 flex flex-col justify-between w-full bg-[#FBF8F1]">
+                        <div>
+                          <h3 class="font-display text-lg sm:text-xl tracking-wide text-charcoal leading-tight group-hover:text-bohoTerracotta transition-colors">
+                            ${c.name}
+                          </h3>
+                          <p class="text-[11px] text-charcoal/65 line-clamp-1 mt-0.5">
+                            ${previewIngs}
+                          </p>
+                        </div>
+
+                        <div class="mt-2.5 pt-2 border-t border-charcoal/10 flex items-center justify-between">
+                          <span class="font-display text-lg tracking-wider text-charcoal">${c.price}</span>
+                          <span class="inline-flex items-center gap-0.5 text-[10px] font-bold text-bohoTeal group-hover:translate-x-0.5 transition-transform">
+                            ${currentLang === 'tr' ? 'İçerik' : 'Details'}
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                            </svg>
+                          </span>
+                        </div>
+                      </div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </section>
+          `;
+        }
+      }
+
+      // 2. OTHER DRINK & FOOD CATEGORIES
+      OTHER_CATEGORIES.forEach(cat => {
+        if (activeCategory !== 'all' && activeCategory !== cat.id) return;
+
+        const filteredItems = cat.items.filter(item => {
+          if (!q) return true;
+          return item.name.toLowerCase().includes(q) || (item.desc && item.desc.toLowerCase().includes(q));
+        });
+
+        if (filteredItems.length === 0) return;
+        totalMatches += filteredItems.length;
+
+        html += `
+          <section id="sec-${cat.id}" class="rounded-3xl bg-[#FBF8F1] border border-charcoal/15 p-4 sm:p-5 shadow-xs">
+            <div class="flex items-end justify-between border-b border-charcoal/15 pb-2.5 mb-3.5">
+              <div>
+                <h2 class="font-display text-2xl sm:text-3xl tracking-wider text-bohoTeal leading-none">
+                  ${cat.title[currentLang]}
+                </h2>
+                <p class="font-serif italic text-xs sm:text-sm text-charcoal/65 mt-0.5">
+                  ${cat.subtitle[currentLang]}
+                </p>
+              </div>
+              <span class="text-xs font-bold text-charcoal/45">${filteredItems.length}</span>
+            </div>
+
+            <div class="space-y-2.5">
+              ${filteredItems.map(item => `
+                <div class="py-1 ${item.highlight ? 'px-2.5 py-2 rounded-xl bg-parchment border border-charcoal/15' : ''}">
+                  <div class="flex items-baseline justify-between">
+                    <div class="flex items-center gap-2">
+                      <span class="font-semibold text-sm sm:text-base text-charcoal">${item.name}</span>
+                      ${item.badge ? `<span class="px-1.5 py-0.5 rounded bg-bohoTerracotta text-white text-[9px] font-bold tracking-wider">${item.badge}</span>` : ''}
+                    </div>
+                    <span class="menu-leader"></span>
+                    <span class="font-display text-lg sm:text-xl tracking-wider text-charcoal shrink-0">${item.price}</span>
+                  </div>
+                  ${item.desc ? `<p class="text-xs text-charcoal/65 mt-0.5">${item.desc}</p>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      });
+
+      container.innerHTML = html;
+      document.getElementById('emptyState').classList.toggle('hidden', totalMatches > 0);
+      document.getElementById('cocktailHintBanner').classList.toggle(
+        'hidden',
+        activeCategory !== 'all' && activeCategory !== 'cocktails'
+      );
+    }
+
+    // ==========================================
+    // 5. INTERACTIONS: LANGUAGE, FILTER & SEARCH
+    // ==========================================
+    function setLanguage(lang) {
+      currentLang = lang;
+      const t = I18N[lang];
+
+      // Update active toggle pill styling
+      const btnTR = document.getElementById('btnLangTR');
+      const btnEN = document.getElementById('btnLangEN');
+      if (lang === 'tr') {
+        btnTR.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition bg-bohoTerracotta text-white shadow-sm';
+        btnEN.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition text-charcoal/70 hover:text-charcoal';
+      } else {
+        btnEN.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition bg-bohoTerracotta text-white shadow-sm';
+        btnTR.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition text-charcoal/70 hover:text-charcoal';
+      }
+
+      document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+      document.getElementById('hintText').textContent = t.hint;
+      document.getElementById('emptyStateTitle').textContent = t.emptyTitle;
+      document.getElementById('emptyStateSub').textContent = t.emptySub;
+      document.getElementById('footerNote').textContent = t.footer;
+      document.getElementById('btnPrevLabel').textContent = t.prev;
+      document.getElementById('btnNextLabel').textContent = t.next;
+      document.getElementById('qrHelpText').textContent = t.qrHelp;
+      document.getElementById('btnDownloadQr').textContent = t.downloadQr;
+      document.getElementById('btnCopyLink').textContent = t.copyLink;
+
+      renderCategoryTabs();
+      renderMenu();
+    }
+
+    function selectCategory(catId) {
+      activeCategory = catId;
+      renderCategoryTabs();
+      renderMenu();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !val);
+      renderMenu();
+    }
+
+    function clearSearch() {
+      searchQuery = '';
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderMenu();
+    }
+
+    // ==========================================
+    // 6. COCKTAIL DETAIL MODAL LOGIC
+    // ==========================================
+    function openCocktailModal(index) {
+      activeCocktailIndex = index;
+      populateCocktailModal(COCKTAILS[index]);
+
+      const modal = document.getElementById('cocktailModal');
+      const backdrop = document.getElementById('cocktailModalBackdrop');
+      const sheet = document.getElementById('cocktailModalSheet');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        sheet.classList.remove('translate-y-full', 'sm:translate-y-8', 'sm:scale-95');
+      });
+    }
+
+    function populateCocktailModal(c) {
+      document.getElementById('modalHeaderBg').style.backgroundColor = c.bg;
+      document.getElementById('modalNumber').textContent = `COCKTAIL NO. ${String(c.id).padStart(2, '0')} / 25`;
+      document.getElementById('modalIllustration').innerHTML = getCocktailSVG(c);
+      document.getElementById('modalSignatureBadge').classList.toggle('hidden', !c.signature);
+      document.getElementById('modalTitle').textContent = c.name;
+      document.getElementById('modalPrice').textContent = c.price;
+
+      // Subtitle & Description
+      document.getElementById('modalSubtitle').textContent = c.signature
+        ? (currentLang === 'tr' ? 'Boho Bar Özel İmza Kokteyli' : 'Boho Bar Signature Creation')
+        : (currentLang === 'tr' ? 'Klasik & Özel Karışım' : 'Classic & House Blend');
+
+      document.getElementById('modalDescription').textContent = c.desc[currentLang];
+
+      // Flavor Tags
+      document.getElementById('modalTags').innerHTML = c.tags.map(tag => `
+        <span class="px-2.5 py-1 rounded-full bg-bohoTeal/12 text-bohoTeal font-semibold text-xs">
+          ${tag.tr} / ${tag.en}
+        </span>
+      `).join('');
+
+      // Bilingual Ingredients List
+      document.getElementById('modalIngredientsList').innerHTML = c.ingredients.map(ing => `
+        <li class="flex items-center justify-between py-1.5 px-3 rounded-xl bg-parchment/80 border border-charcoal/10 text-xs sm:text-sm">
+          <span class="font-bold text-charcoal flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-bohoTerracotta"></span>
+            ${ing.tr}
+          </span>
+          <span class="font-medium text-charcoal/65">${ing.en}</span>
+        </li>
+      `).join('');
+    }
+
+    function navigateCocktail(step) {
+      activeCocktailIndex = (activeCocktailIndex + step + COCKTAILS.length) % COCKTAILS.length;
+      populateCocktailModal(COCKTAILS[activeCocktailIndex]);
+    }
+
+    function closeCocktailModal() {
+      const modal = document.getElementById('cocktailModal');
+      const backdrop = document.getElementById('cocktailModalBackdrop');
+      const sheet = document.getElementById('cocktailModalSheet');
+
+      backdrop.classList.add('opacity-0');
+      sheet.classList.add('translate-y-full', 'sm:translate-y-8', 'sm:scale-95');
+
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }, 240);
+    }
+
+    // Close modals with Escape key & arrow navigation
+    document.addEventListener('keydown', (e) => {
+      const cocktailModalOpen = !document.getElementById('cocktailModal').classList.contains('hidden');
+      if (cocktailModalOpen) {
+        if (e.key === 'Escape') closeCocktailModal();
+        if (e.key === 'ArrowRight') navigateCocktail(1);
+        if (e.key === 'ArrowLeft') navigateCocktail(-1);
+      }
+      if (!document.getElementById('qrModal').classList.contains('hidden') && e.key === 'Escape') {
+        closeQrModal();
+      }
+    });
+
+    // ==========================================
+    // 7. QR CODE MODAL & EXPORT
+    // ==========================================
+    let qrInstance = null;
+
+    function openQrModal() {
+      const modal = document.getElementById('qrModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      const qrContainer = document.getElementById('qrcodeCanvas');
+      if (!qrInstance) {
+        qrContainer.innerHTML = '';
+        const targetUrl = window.location.href.startsWith('http')
+          ? window.location.href
+          : 'https://bohobar-oldtown.menu';
+
+        qrInstance = new QRCode(qrContainer, {
+          text: targetUrl,
+          width: 180,
+          height: 180,
+          colorDark: "#1E2421",
+          colorLight: "#FFFFFF",
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      }
+    }
+
+    function closeQrModal() {
+      const modal = document.getElementById('qrModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('copyFeedback').classList.add('hidden');
+    }
+
+    function downloadQrImage() {
+      const canvas = document.querySelector('#qrcodeCanvas canvas');
+      if (!canvas) return;
+      const link = document.createElement('a');
+      link.download = 'boho-bar-qr-menu.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function copyMenuLink() {
+      const urlToCopy = window.location.href.startsWith('http')
+        ? window.location.href
+        : 'https://bohobar-oldtown.menu';
+
+      const tempInput = document.createElement('input');
+      tempInput.value = urlToCopy;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const feedback = document.getElementById('copyFeedback');
+      feedback.classList.remove('hidden');
+      setTimeout(() => feedback.classList.add('hidden'), 3000);
+    }
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCategoryTabs();
+      renderMenu();
+    });
+  </script>
+</body>
+</html>
